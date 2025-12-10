@@ -1,0 +1,20 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        stack = []
+        pairs = {')': '(', '}': '{', ']': '['}
+
+        for ch in s:
+            # If opening bracket → push
+            if ch in "({[":
+                stack.append(ch)
+            else:
+                # If closing bracket but nothing to pop → invalid
+                if not stack:
+                    return False
+
+                # Check matching pair
+                if stack.pop() != pairs[ch]:
+                    return False
+
+        # Stack must be empty for a valid string
+        return not stack
